@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-14",
+  "title": "Longest substring without repeating characters",
+  "topic": "Sliding window",
+  "difficulty": "Medium",
+  "time": "9:00 PM IST",
+  "link": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
+  "code": "# first idea: check every substring, O(n²)\n# better: slide a window, O(n)\n\ndef longest(s):\n    seen, left, best = {}, 0, 0\n    for right, ch in enumerate(s):\n        if seen.get(ch, -1) >= left:\n            left = seen[ch] + 1\n        seen[ch] = right\n        best = max(best, right - left + 1)\n    return best"
+}
